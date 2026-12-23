@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>天空王牌：蒼穹獵手</title>
-<meta name="description" content="手機直式的空戰射擊遊戲 Demo。單指拖曳控制飛機，機頭朝哪就往哪打，迎擊從天空裂縫湧出的宇宙怪獸。前四關各 90 秒打小怪，第五關打巨獸首領。五架飛機、武器型態三選一、升級三選一，有模擬廣告。明亮藍天、雲海與紅白小飛機。">
+<meta name="description" content="手機直式的空戰射擊小遊戲。機頭朝哪就往哪打，擊退從天空裂縫湧出的宇宙怪獸。點開就能玩。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://kaze5568.github.io/sky-ace/"><meta property="og:title" content="天空王牌：蒼穹獵手"><meta property="og:description" content="手機直式的空戰射擊小遊戲。機頭朝哪就往哪打，擊退從天空裂縫湧出的宇宙怪獸。點開就能玩。">
+<meta property="og:image" content="https://kaze5568.github.io/sky-ace/assets/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
 <style>
 :root{color-scheme:light;--sea:#2f7fdb;--deep:#1c3a8a;--ink:#0b1444;--paper:#fff8ea;--red:#e2442f;--sun:#ffc94d}
 *{box-sizing:border-box;min-width:0}
@@ -104,6 +108,7 @@ button:disabled{--hi:#e3e8ef;--lo:#97a2b2;background:#bcc5d2;color:var(--ink);cu
 .panel #stats{grid-template-columns:1fr 1fr;gap:8px 16px;font-size:14px;margin-bottom:12px}.panel #stats i{height:9px;background:#d5deea}.panel #stats i u{background:#ffb21f}
 #upBox{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:14px;background:#dbe6f3;min-height:74px}#upBox>div{flex:1}#upBox b,#upBox small{display:block}#upBox b{font-size:16px;line-height:1.3}#upBox small{font-size:13px;line-height:1.4}#upBox em{font-style:normal;color:#157a35}#upBtn{display:grid;gap:3px;justify-items:center;padding:4px 16px 6px;font-size:18px;min-width:104px;min-height:58px}#upBtn span{display:flex;align-items:center;gap:4px;font-size:15px}#upBtn[hidden]{display:none}
 .panel #hangar{grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 0}.panel .ship{position:relative;display:block;padding:4px;min-height:58px;--hi:#fff;--lo:#a9bbd6;border-color:var(--ink)}.panel .ship img{display:block;width:100%;height:46px;padding:2px;background:none}.panel .ship i{position:absolute;right:4px;bottom:5px;margin:0;min-height:0;font-size:13px;font-weight:900;line-height:1}.panel .ship[aria-pressed=true]{background:#ffe9b0;--lo:#e2ab2c;border-color:var(--red)}
+#rotate{display:none}@media(orientation:landscape) and (max-height:480px) and (pointer:coarse){#rotate{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:14px;background:#0b1444;color:#fff;font-size:22px;font-weight:700}}
 /* 升級畫面 */
 #level{position:absolute;inset:0;z-index:3;overflow:hidden;display:flex;flex-direction:column;justify-content:safe center;align-items:center;gap:14px;padding:70px 18px 24px;background:rgba(10,20,70,.74)}#level[hidden]{display:none}#level>*{position:relative}
 .ribbon{margin:0;padding:12px 46px 15px;font-size:27px;font-weight:900;color:var(--ink);background:linear-gradient(#ffd95c,#ffb01f);clip-path:polygon(0 0,100% 0,calc(100% - 18px) 50%,100% 100%,0 100%,18px 50%);animation:drop .24s ease-out}
@@ -123,8 +128,9 @@ button[hidden]{display:none}
 #end .row button{flex:1 1 calc(50% - 5px);min-width:max-content;white-space:nowrap}
 #hp{display:flex;gap:3px;align-items:center;min-width:112px}#time{text-align:center}#hp,#time{background:rgba(11,20,68,.62);border-radius:12px;padding:7px 10px}
 #hud #pauseBtn{width:48px;padding:0;display:grid;place-items:center}
-#chip{position:absolute;left:12px;bottom:14px;display:flex;align-items:center;gap:8px;padding:4px 14px 4px 5px;border-radius:12px;background:rgba(27,42,77,.62);color:#fff;font-weight:700;font-size:15px;pointer-events:none}
-#chip svg,#chip img{width:34px;height:35px}
+#chip{position:absolute;left:14px;top:66px;display:flex;align-items:center;gap:6px;height:32px;padding:0 11px 0 4px;border-radius:99px;background:rgba(11,20,68,.5);color:#fff;font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none}
+#chip svg,#chip img{width:25px;height:26px}
+@media(max-width:350px){#chip{font-size:11.5px;gap:4px;padding-right:8px}#tally{font-size:13px!important;right:10px!important}#chip{left:10px}}
 .col{display:grid;gap:10px;margin-top:12px}
 #cards{display:grid;gap:10px;margin-top:12px}
 .card{display:grid;grid-template-columns:52px 1fr;align-items:center;min-height:72px;padding:8px 14px 8px 10px;gap:12px;text-align:left}.card svg,.card img{width:54px;height:56px}.card b{display:block;font-size:19px;line-height:1.25}.card span{display:block;font-weight:400;font-size:15px;line-height:1.4}
@@ -176,7 +182,7 @@ dt{font-size:14px}dd{margin:0;font-size:30px;font-weight:800;line-height:1.1}
   <div id="scrim" hidden></div>
   <section class="sheet" id="list" hidden><h2>戰機一覽</h2><div id="fleet"></div><button class="sub wide" data-close>關閉</button></section>
   <section class="sheet" id="foes" hidden><h2 id="foesTitle"></h2><div id="foesList"></div><button class="sub wide" data-close>關閉</button></section>
-  <section class="sheet" id="settings" hidden><h2>設定</h2><div class="col"><button class="sub" id="mute2"></button><button class="sub" id="reteach">操作教學</button><button class="sub" id="toTitle">回到標題畫面</button><button class="sub" id="devTune">調整數值</button><button data-close>關閉</button></div></section>
+  <section class="sheet" id="settings" hidden><h2>設定</h2><div class="col"><button class="sub" id="mute2"></button><button class="sub" id="quiet2"></button><button class="sub" id="reteach">操作教學</button><button class="sub" id="toTitle">回到標題畫面</button><button class="sub" id="devTune">調整數值</button><button data-close>關閉</button></div></section>
   <section class="pop" id="nolife" hidden role="dialog" aria-labelledby="lifeTitle"><h2 id="lifeTitle">可出擊次數</h2><div id="lifeNum"></div><p id="lifeText"></p><button id="lifeAd"></button><small id="lifeLeft"></small><button class="sub" id="lifeClose">關閉</button></section>
   <section id="level" hidden><div id="confetti" aria-hidden="true"></div><h2 class="ribbon" id="upTitle">選擇升級</h2><div id="cards"></div><button id="reroll"></button></section>
   <section id="dead" hidden>
@@ -185,7 +191,7 @@ dt{font-size:14px}dd{margin:0;font-size:30px;font-weight:800;line-height:1.1}
   </section>
   <section class="sheet" id="pause" hidden>
     <h2>暫停</h2>
-    <div class="col"><button id="resume">繼續</button><button class="sub" id="mute"></button><button class="sub" id="quit">放棄任務</button><button class="sub" id="openTune">調整數值</button></div>
+    <div class="col"><button id="resume">繼續</button><button class="sub" id="mute"></button><button class="sub" id="quiet"></button><button class="sub" id="quit">放棄任務</button><button class="sub" id="openTune">調整數值</button></div>
   </section>
   <section id="end" hidden>
     <h2 id="endTitle"></h2>
@@ -199,6 +205,7 @@ dt{font-size:14px}dd{margin:0;font-size:30px;font-weight:800;line-height:1.1}
     <div class="row"><button id="next">下一關</button><button class="sub" id="swap">回到首頁</button><button class="sub" id="endTune">調整手感</button></div>
     <a class="survey" target="_blank" rel="noopener" hidden>試玩完了，填問卷</a>
   </section>
+  <div id="rotate" role="alert"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="42" rx="5" fill="none" stroke="#fff" stroke-width="4"/><path d="M8 40a26 26 0 0 0 20 19M8 40l-3 9M8 40l9 3" fill="none" stroke="#ffc94d" stroke-width="4" stroke-linecap="round"/></svg>請將手機轉為直式</div>
   <section id="ad" hidden role="dialog" aria-label="模擬廣告">
     <h2>廣告（模擬）</h2>
     <button id="adClose" disabled></button>
@@ -329,7 +336,7 @@ const stageAt = t => STAGES.findLast(x => t >= x.from);
 
 /* ---------- 狀態 ---------- */
 function reset(){
-  S = {t:0, hp:maxHp(), kills:0, gold:0, coins:[], nums:[], pops:[], over:0, waves0:0, shots:0, landed:0, hits:0, spawn:.6, cool:0, inv:0, shake:0, stop:0,
+  S = {t:0, hp:maxHp(), kills:0, gold:0, coins:[], nums:[], pops:[], over:0, waves0:0, side:0, warned:-1, edge:0, ban:null, hurtFx:0, shots:0, landed:0, hits:0, spawn:.6, cool:0, inv:0, shake:0, stop:0,
        p:{x:W/2, y:H*.55, h:-Math.PI/2, v:0}, bullets:[], enemies:[], bits:[], gems:[], xp:0, level:1, ups:{}, shield:0, form:'', beam:null, charge:0, cycle:0, mines:[], rings:[], waves:[], bossHits:0, foeShots:[], gift:0, boss:null, revived:false, rerolled:false};
 }
 function resize(){
@@ -482,9 +489,10 @@ function burst(x,y,color,n){ for (let i=0;i<n;i++){ const a=Math.random()*7, v=4
 function struck(){ // 玩家受傷，回傳是否真的被打中
   if (S.inv>0) return false; sfx('hurt');
   if (S.shield>0) S.shield--; else { S.hp--; S.hits++; }
-  S.inv=1.2; S.shake=9; S.stop=.07; burst(S.p.x,S.p.y,'#e2442f',14); return true;
+  S.inv=1.2; S.shake=9; S.stop=.07; S.hurtFx=.4; navigator.vibrate?.(50); burst(S.p.x,S.p.y,'#e2442f',14); return true;
 }
 const foeShot = (x,y,h,v) => { sfx('foe'); S.foeShots.push({x,y,h,v}); };
+function banner(text,l){ S.ban={text,l,max:l}; sfx('alarm'); }
 function spawnFoe(kind,k,s=Math.floor(Math.random()*4),r=Math.random()){
   const [x,y]=[[r*W,-18],[W+18,r*H],[r*W,H+18],[-18,r*H]][s];
   const hp=Math.round(k.hp*(LEVELS[stage].tough||1)); S.enemies.push({kind, x, y, hp, max:hp, r:k.r, c:k.c, flash:0, w:Math.random()*7, h:0, st:'go', tm:1.5+Math.random()});
@@ -522,6 +530,7 @@ function moveBoss(e,dt){
 
 function step(dt){
   if (S.stop > 0) { S.stop -= dt; return; }     // 命中停頓
+  if (S.ban && (S.ban.l-=dt)<=0) S.ban=null; S.edge-=dt; S.hurtFx-=dt;
   S.t += dt; S.inv -= dt; S.shake = Math.max(0, S.shake-dt*22);
   const p = S.p, inp = readInput();
   // 機頭以固定角速度轉向手指方向；飛機永遠沿機頭方向前進
@@ -555,7 +564,8 @@ function step(dt){
     else { S.spawn += (.9-.43*Math.min(1,S.t/ROUND))/(P.density*L.density); spawnFoe(rollKind(),stageAt(S.t)); }
   }
   // 怪獸潮：第 18、36、54、72 秒，一整排焰靈獸從同一側湧入
-  if (!L.boss && S.waves0<4 && S.t>=18*(S.waves0+1)) { const s=Math.floor(Math.random()*4), n=L.wave+S.waves0; S.waves0++; for (let i=0;i<n;i++) spawnFoe('chase',stageAt(S.t),s,(i+.5)/n); }
+  if (!L.boss && S.waves0<4 && S.warned<S.waves0 && S.t>=18*(S.waves0+1)-2) { S.warned=S.waves0; S.side=Math.floor(Math.random()*4); S.edge=2; banner('怪獸潮來襲！',1.8); }
+  if (!L.boss && S.waves0<4 && S.t>=18*(S.waves0+1)) { const s=S.side, n=L.wave+S.waves0; S.waves0++; for (let i=0;i<n;i++) spawnFoe('chase',stageAt(S.t),s,(i+.5)/n); }
   for (const b of S.foeShots) { b.x+=Math.cos(b.h)*b.v*dt; b.y+=Math.sin(b.h)*b.v*dt; if (b.x<-10||b.x>W+10||b.y<-10||b.y>H+10) b.dead=1; else if (Math.hypot(b.x-p.x,b.y-p.y)<13 && struck()) b.dead=1; }
   for (const e of S.enemies) {
     e.flash -= dt; e.w += dt*9; moveFoe(e,dt);
@@ -578,14 +588,27 @@ function poly(pts,c){ g.fillStyle=c; g.beginPath(); pts.forEach(([x,y],i)=>i?g.l
 /* ---------- 圖片素材（assets 資料夾，由生圖工具產生後去背裁切） ---------- */
 const IMG={}, TINT={};
 const loadArt = () => Promise.all(['title','logo','bg','beast_chase','beast_dash','beast_gun','beast_boss',...PLANES.map(a=>'top_'+a.id)].map(n=>new Promise(ok=>{ const i=new Image(); i.onload=i.onerror=ok; i.src='assets/'+n+'.webp'; IMG[n]=i; })));
+function outline(n){                                                          // 怪獸加一圈白邊，跟藍天分開；同時縮到實際大小，手機畫起來才快
+  const i=IMG[n]; if (!i?.naturalWidth) return; const boss=n==='beast_boss', w=boss?430:150, h=Math.round(w*i.naturalHeight/i.naturalWidth), d=boss?5:5, mk=()=>{ const c=document.createElement('canvas'); c.width=w+d*2; c.height=h+d*2; return c; };
+  const t=mk(), a=t.getContext('2d'); a.imageSmoothingQuality='high'; a.drawImage(i,d,d,w,h); a.globalCompositeOperation='source-in'; a.fillStyle='#fff'; a.fillRect(0,0,t.width,t.height);
+  const c=mk(), x=c.getContext('2d'); x.imageSmoothingQuality='high'; for (let k=0;k<16;k++) x.drawImage(t,Math.cos(k*Math.PI/8)*d,Math.sin(k*Math.PI/8)*d); x.drawImage(i,d,d,w,h);
+  c.naturalWidth=c.width; c.naturalHeight=c.height; c.pad=c.width/w; IMG[n]=c;
+}
 function tint(n,color){                                                      // 把整張圖染成單色，用在影子和受擊閃白，只算一次
   const k=n+color; if (TINT[k]) return TINT[k]; const i=IMG[n], c=document.createElement('canvas'); c.width=i.naturalWidth; c.height=i.naturalHeight; const x=c.getContext('2d');
   x.drawImage(i,0,0); x.globalCompositeOperation='source-in'; x.fillStyle=color; x.fillRect(0,0,c.width,c.height); return TINT[k]=c; }
 function sprite(n,x,y,w,o={}){                                               // w 是顯示寬度；rot 旋轉、sx sy 伸縮、flash 閃白、red 染紅、shadow 影子距離
-  const i=IMG[n]; if (!i || !i.naturalWidth) return; const h=w*i.naturalHeight/i.naturalWidth, {rot=0,sx=1,sy=1,shadow=7}=o;
+  const i=IMG[n]; if (!i || !i.naturalWidth) return; w*=i.pad||1; const h=w*i.naturalHeight/i.naturalWidth, {rot=0,sx=1,sy=1,shadow=7}=o;
   const put1=(im,dx,dy,a)=>{ g.save(); g.globalAlpha*=a; g.translate(x+dx,y+dy); g.rotate(rot); g.scale(sx,sy); g.drawImage(im,-w/2,-h/2,w,h); g.restore(); };
   if (shadow) put1(tint(n,'#122a5e'),shadow*.55,shadow,.22);
   put1(i,0,0,1); if (o.red) put1(tint(n,'#ff2a2a'),0,0,o.red); if (o.flash) put1(tint(n,'#ffffff'),0,0,o.flash);
+}
+const SKY = [[],[['color','#4a76e6','#ff6f61',.62],['screen','#000','#8a3d2c',1]],[['color','#5a45c8','#ec5f9e',.8]],[['multiply','#4a50a0','#6a88cc',1]],[['multiply','#8a4a9c','#cc7690',1]]], SKIES={};   // 白天、黃昏、晚霞、夜晚、首領
+function sky(){                                                               // 同一張背景換色調，畫成螢幕大小存起來，換關或轉向才重畫
+  const i=IMG.bg; if (!i?.naturalWidth) return null; const key=stage+'_'+cv.width+'_'+cv.height; if (SKIES.key===key) return SKIES.c;
+  const c=document.createElement('canvas'), x=c.getContext('2d',{alpha:false}); c.width=cv.width; c.height=cv.height; const z=Math.max(c.width/i.naturalWidth,c.height/i.naturalHeight)*1.03, w=i.naturalWidth*z; x.drawImage(i,(c.width-w)/2,-6*scale,w,i.naturalHeight*z);
+  for (const [op,a,b,al] of SKY[stage]) { const q=x.createLinearGradient(0,c.height*.1,0,c.height); q.addColorStop(0,a); q.addColorStop(1,b); x.globalCompositeOperation=op; x.globalAlpha=al; x.fillStyle=q; x.fillRect(0,0,c.width,c.height); }
+  SKIES.key=key; return SKIES.c=c;
 }
 const plane = (x,y,h) => sprite('top_'+PLANES[pick].id,x,y,43,{rot:h+Math.PI/2,shadow:9});
 const NAVY='#0b1444', oval=(x,y,a,b,c,t=0)=>{ g.fillStyle=c; g.beginPath(); g.ellipse(x,y,a,b,t,0,7); g.fill(); };
@@ -611,14 +634,14 @@ function foe(e){
 function pips(e){
   if (e.lock) { const q=e.r+8; g.strokeStyle='#ffe9a8'; g.lineWidth=2.5; g.beginPath(); for (const [i,j] of [[-1,-1],[1,-1],[1,1],[-1,1]]) { g.moveTo(e.x+i*q,e.y+j*(q-6)); g.lineTo(e.x+i*q,e.y+j*q); g.lineTo(e.x+i*(q-6),e.y+j*q); } g.stroke(); }
   if (S.form==='solo' && e.lock) { g.strokeStyle='#e2442f'; g.lineWidth=3; g.beginPath(); g.arc(e.x,e.y,e.r+5,-Math.PI/2,-Math.PI/2+(1-e.lockT)*Math.PI*2); g.stroke(); }
-  if (e.max>10) { const w=e.max*.8; g.fillStyle='rgba(28,47,92,.55)'; g.fillRect(e.x-w/2,e.y-e.r-12,w,4); g.fillStyle='#fff8ea'; g.fillRect(e.x-w/2,e.y-e.r-12,w*Math.max(0,e.hp/e.max),4); }
+  if (e.hp<e.max) { const w=Math.min(30,e.max*.8); g.fillStyle='rgba(28,47,92,.55)'; g.fillRect(e.x-w/2,e.y-e.r-12,w,4); g.fillStyle='#fff8ea'; g.fillRect(e.x-w/2,e.y-e.r-12,w*Math.max(0,e.hp/e.max),4); }
 }
 const putLast={}; const put=(id,h)=>{ if (putLast[id]!==h) $(id).innerHTML=putLast[id]=h; };
 function draw(now){
   g.setTransform(scale,0,0,scale,0,0);
   g.fillStyle='#3d86c6'; g.fillRect(0,0,W,H);
   const k = S.shake; g.translate((Math.random()-.5)*k,(Math.random()-.5)*k);
-  { const i=IMG.bg; if (i?.naturalWidth) { const z=Math.max(W/i.naturalWidth,H/i.naturalHeight)*1.03, w=i.naturalWidth*z; g.drawImage(i,(W-w)/2,-6,w,i.naturalHeight*z); } }
+  { const i=sky(); if (i) g.drawImage(i,-6,-6,W+12,H+12); }
   g.fillStyle='rgba(255,255,255,.075)';                                       // 飄過的薄雲，讓飛行有速度感
   for (let i=0;i<6;i++) { const z=.8+i%3*.35, x=(i*167)%(W+60)-30, y=((i*263+now*(.012+i%3*.006))%(H+160))-80; g.beginPath(); for (const [dx,dy,a,b] of [[0,0,52,15],[-26,-8,24,15],[8,-13,30,19],[36,-5,22,12]]) { g.moveTo(x+(dx+a)*z,y+dy*z); g.ellipse(x+dx*z,y+dy*z,a*z,b*z,0,0,7); } g.fill(); }
   if (mode==='play'||mode==='level') { const p=S.p, w=stat(), a=w.arc/2; g.fillStyle='rgba(255,248,234,.13)';
@@ -657,6 +680,14 @@ function draw(now){
     g.fillStyle='#1b2a4d'; g.textAlign='center'; g.font='900 23px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'; g.fillText('按住畫面中任何一個地方即可移動',W/2,p.y-138);
     g.font='700 17px "PingFang TC","Microsoft JhengHei",sans-serif'; g.fillText('戰機會自動攻擊機頭前方範圍內的敵人',W/2,p.y-110); g.textAlign='start';
   }
+  if (mode==='play') {                                                       // 警告與受傷提示
+    if (S.edge>0) { const v=S.side%2===0, a=.35+.3*Math.sin(now/70), d=70, q=S.side===0?g.createLinearGradient(0,0,0,d):S.side===2?g.createLinearGradient(0,H,0,H-d):S.side===1?g.createLinearGradient(W,0,W-d,0):g.createLinearGradient(0,0,d,0);
+      q.addColorStop(0,'rgba(255,40,30,'+a+')'); q.addColorStop(1,'rgba(255,40,30,0)'); g.fillStyle=q; v?g.fillRect(0,S.side?H-d:0,W,d):g.fillRect(S.side===1?W-d:0,0,d,H); }
+    const low=S.hp===1?.22+.14*Math.sin(now/260):0, red=Math.max(low,S.hurtFx>0?S.hurtFx*1.6:0);
+    if (red>0) { const q=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.42,W/2,H/2,Math.hypot(W,H)*.52); q.addColorStop(0,'rgba(255,30,30,0)'); q.addColorStop(1,'rgba(255,20,20,'+Math.min(.5,red*1.2)+')'); g.fillStyle=q; g.fillRect(0,0,W,H); }
+    if (S.ban) { const t=S.ban.max-S.ban.l, a=Math.min(1,t*7,S.ban.l*4), y=H*.3, z=1+Math.max(0,.16-t)*3; g.save(); g.globalAlpha=a; g.fillStyle='rgba(170,16,30,.86)'; g.fillRect(0,y-31,W,62); g.fillStyle='#ffc94d'; g.fillRect(0,y-35,W,4); g.fillRect(0,y+31,W,4);
+      g.translate(W/2,y); g.scale(z,z); g.textAlign='center'; g.textBaseline='middle'; g.font='900 31px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'; g.lineJoin='round'; g.lineWidth=7; g.strokeStyle=NAVY; g.strokeText(S.ban.text,0,1); g.fillStyle='#fff'; g.fillText(S.ban.text,0,1); g.restore(); }
+  }
   if (stick.id!==null && mode==='play'){
     g.strokeStyle='rgba(255,255,255,.45)'; g.lineWidth=2; g.beginPath(); g.arc(stick.ox,stick.oy,REACH,0,7); g.stroke();
     g.fillStyle='rgba(255,255,255,.4)'; g.beginPath(); g.arc(stick.x,stick.y,16,0,7); g.fill();
@@ -665,7 +696,7 @@ function draw(now){
   $('hud').style.visibility = $('chip').style.visibility = $('tally').style.visibility = live?'visible':'hidden';
   $('xp').style.width = (live && !L.boss ? Math.min(100,S.xp/NEED(S.level)*100) : 0)+'%';
   put('hp', Array.from({length:maxHp()},(_,i)=>HEART(i<S.hp)).join('')+(S.shield>0?`<svg width="19" height="20" viewBox="4 2 32 36" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 14-13 17c-7-3-13-8-13-17V9z" fill="#9fd0ff"/></svg>${S.shield}`:''));
-  put('tally', COIN+S.gold+'<i></i>'+SKULL+S.kills); $('tally').style.top = L.boss ? cv.clientWidth*84/W+'px' : '66px';
+  put('tally', COIN+S.gold+'<i></i>'+SKULL+S.kills); $('chip').style.top = $('tally').style.top = L.boss ? cv.clientWidth*84/W+'px' : '66px';
   put('time', L.boss?'首領戰':L.name+'　'+Math.max(0,Math.ceil(ROUND-S.t))+' 秒');
   const F=S.form && FORMS[PLANES[pick].id].find(a=>a.id===S.form);
   put('chip', (F?icon(F.id)+F.name+'・':'<b style="width:4px"></b>')+'戰鬥等級 '+S.level);
@@ -733,12 +764,53 @@ addEventListener('pointerdown',()=>{ try { AC ??= new (window.AudioContext||wind
 const SFX = { // 波形, 起始頻率, 結束頻率, 秒數, 音量, 最短間隔, 延後
   shoot:[['square',620,300,.05,.022,.07]], missile:[['sawtooth',240,520,.16,.035,.05]], beam:[['sawtooth',180,420,.22,.04,.2]],
   kill:[['triangle',420,110,.13,.13,.04]], boom:[['sawtooth',150,42,.26,.10,.08]], gem:[['sine',880,1320,.07,.05,.04]],
-  coin:[['sine',1180,1760,.08,.05,.05]], tap:[['triangle',430,560,.05,.06,.03]],
+  alarm:[['square',700,520,.17,.06,.5,0],['square',700,520,.17,.06,.5,.24],['square',700,520,.17,.06,.5,.48]], coin:[['sine',1180,1760,.08,.05,.05]], tap:[['triangle',430,560,.05,.06,.03]],
   hurt:[['square',210,60,.3,.13,.1]], foe:[['sine',300,190,.12,.04,.12]], pick:[['triangle',520,780,.1,.1,0]],
   level:[['triangle',523,523,.1,.1,0,0],['triangle',659,659,.1,.1,0,.09],['triangle',784,784,.18,.1,0,.18]],
   win:[['triangle',523,523,.14,.12,0,0],['triangle',659,659,.14,.12,0,.13],['triangle',784,784,.14,.12,0,.26],['triangle',1046,1046,.35,.12,0,.39]],
   lose:[['triangle',392,370,.2,.12,0,0],['triangle',311,290,.2,.12,0,.2],['triangle',247,180,.45,.12,0,.4]],
 };
+/* ---------- 背景音樂：自己寫的 8-bit 風格循環，一樣即時合成。每個字串一小節，八格八分音符，- 是延長、. 是休息 ---------- */
+const TUNES = {
+  home: {bpm:120, vol:.8, soft:1, chords:'C F C G C F G C F C G C F C G G', lead:[
+    'E5 . G5 . C6 . G5 .','A5 - F5 - A5 - - .','G5 . E5 . C5 . E5 .','D5 - - . G4 - A4 B4','E5 . G5 . C6 . G5 .','A5 - C6 - A5 - F5 -','G5 - F5 E5 D5 - B4 -','C5 - - - . G4 A4 B4',
+    'A4 C5 F5 . C5 . A4 .','G4 C5 E5 . C5 . G4 .','B4 D5 G5 . D5 . B4 .','C5 E5 G5 - - . E5 G5','A5 . F5 . C6 . A5 .','G5 . E5 . C6 . G5 .','D5 E5 F5 . G5 . A5 .','B5 - - . G5 - - .']},
+  play: {bpm:158, vol:1, chords:'C G Am F C G F G Am F C G Am F G G', lead:[
+    'G4 . C5 . E5 - D5 C5','D5 - B4 . G4 - . G4','A4 . C5 . E5 - D5 C5','A4 - C5 - F5 - E5 D5','E5 - G5 - E5 . C5 .','D5 - G5 - D5 . B4 .','A4 C5 F5 - E5 D5 C5 -','D5 - E5 - D5 - . .',
+    'E5 - - C5 A4 - C5 -','F5 - - C5 A4 - C5 -','G5 - - E5 C5 - E5 -','D5 - E5 - D5 - B4 -','E5 - - C5 A4 C5 E5 -','F5 - E5 - D5 - C5 -','D5 - G5 - A5 - B5 -','G5 - - - G4 A4 B4 D5']},
+  boss: {bpm:170, vol:1.05, chords:'Am Am F E Am Am F E F G C Am F G E E', lead:[
+    'A4 . A4 C5 . A4 E5 -','D5 C5 A4 . G4 . A4 .','F4 . A4 C5 . A4 F5 -','E5 - D5 C5 B4 - G#4 -','A4 . A4 C5 . A4 E5 -','A5 - G5 E5 . D5 E5 .','F5 - C5 - A4 C5 F5 -','E5 - - - G#5 - - -',
+    'A5 - G5 F5 . C5 F5 -','B5 - A5 G5 . D5 G5 -','C6 - B5 G5 . E5 G5 -','A5 - - E5 C5 - A4 -','A5 - G5 F5 . C5 F5 -','G5 - D5 - B4 D5 G5 -','E5 - G#5 - B5 - G#5 -','E5 D5 B4 G#4 E4 . E4 .']},
+};
+const CHORD = {C:[48,64,67,72],F:[41,65,69,72],G:[43,62,67,71],Am:[45,64,69,72],E:[40,64,68,71]};
+const pitch = t => ({C:0,D:2,E:4,F:5,G:7,A:9,B:11})[t[0]]+(t[1]==='#')+12*(+t.at(-1)+1), hz = n => 440*2**((n-69)/12);
+for (const T of Object.values(TUNES)) { T.bars=T.chords.split(' ').map(c=>CHORD[c]); T.notes=T.lead.join(' ').split(' ').map((t,i,all)=>{ if (t==='-'||t==='.') return null; let n=1; while (all[i+n]==='-') n++; return [pitch(t),n]; }); }
+let musicOut=null, beat=0, nextNote=0, tune='', noise=null, pulse=null, thin=null;
+function wave(duty){ const n=20, re=new Float32Array(n), im=new Float32Array(n); for (let k=1;k<n;k++) { re[k]=Math.sin(2*Math.PI*k*duty)/(k*Math.PI)*2; im[k]=(1-Math.cos(2*Math.PI*k*duty))/(k*Math.PI)*2; } return AC.createPeriodicWave(re,im); }
+function musicSetup(){ musicOut=AC.createGain(); musicOut.connect(AC.destination); pulse=wave(.25); thin=wave(.125); noise=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate); const d=noise.getChannelData(0); for (let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
+function voice(w,f,at,d,v,slide){ const o=AC.createOscillator(), k=AC.createGain(); typeof w==='string'?o.type=w:o.setPeriodicWave(w); if (slide) { o.frequency.setValueAtTime(slide,at); o.frequency.exponentialRampToValueAtTime(f,at+(w==='sine'?d*.8:.035)); } else o.frequency.value=f;
+  k.gain.setValueAtTime(.0001,at); k.gain.linearRampToValueAtTime(v,at+.006); k.gain.setValueAtTime(v*.75,at+d*.45); k.gain.exponentialRampToValueAtTime(.0001,at+d); o.connect(k).connect(musicOut); o.start(at); o.stop(at+d+.02); }
+function drum(at,d,v,freq,type='highpass'){ const b=AC.createBufferSource(), k=AC.createGain(), f=AC.createBiquadFilter(); b.buffer=noise; f.type=type; f.frequency.value=freq; k.gain.setValueAtTime(v,at); k.gain.exponentialRampToValueAtTime(.0001,at+d); b.connect(f).connect(k).connect(musicOut); b.start(at); b.stop(at+d); }
+function playStep(T,n,at){                                                    // n 是第幾個十六分音符，一輪 16 小節共 256 個
+  const s16=15/T.bpm, bar=n>>4, i=n%16, c=T.bars[bar], soft=T.soft, fill=bar%8===7&&i>=8;
+  if (i%2===0) { const m=T.notes[n>>1]; if (m) { const d=m[1]*s16*2*.92, f=hz(m[0]); voice(pulse,f,at,d,soft?.05:.062,m[1]>1?f*.944:0); voice(thin,f*1.004,at+s16*3,d*.8,soft?.012:.016); if (!soft&&bar>=8) voice(thin,f/2,at,d,.026); }   // 主旋律、回音、後半段低八度加厚
+    voice('triangle',hz(c[0]+(i%4===2?12:0)),at,s16*(soft?1.3:1.6),.15); }                                                                    // 貝斯：高低八度跳躍
+  if (!soft || i%4===2) voice(thin,hz(c[1+n%3]+(soft?0:12)),at,s16*.8,soft?.02:.013);                                                        // 琶音
+  if (soft ? i%8===0 : i%4===0) voice('sine',44,at,.13,soft?.2:.3,150);                                                                      // 大鼓
+  if (fill ? i%2===0||i>12 : i%8===4) { drum(at,.12,soft?.05:.11,1700,'bandpass'); drum(at,.09,soft?.018:.04,5000); }                         // 小鼓，每八小節過門
+  if (i%2===0) drum(at,i%4===2?.07:.03,soft?.012:.026,8000);
+  if (!soft && n%128===0) drum(at,.3,.07,4500);
+}
+setInterval(()=>{                                                             // 每 0.1 秒排好接下來 0.3 秒的音
+  if (!AC || AC.state!=='running') return;
+  if (!musicOut) { musicSetup(); musicOut.gain.value=0; }
+  const fight=['play','level','teach','pause','dead'].includes(mode), want=fight?(LEVELS[stage].boss?'boss':'play'):'home', off=save.quiet||mode==='ad'||document.hidden;
+  musicOut.gain.setTargetAtTime(off?0:TUNES[want].vol*(['pause','dead','level','end'].includes(mode)?.4:1)*.4,AC.currentTime,.12);
+  if (off) { nextNote=0; return; }
+  if (want!==tune) { tune=want; beat=0; nextNote=0; }
+  const T=TUNES[tune]; if (nextNote<AC.currentTime) nextNote=AC.currentTime+.05;
+  while (nextNote<AC.currentTime+.3) { playStep(T,beat%256,nextNote); nextNote+=15/T.bpm; beat++; }
+},100);
 function sfx(id){
   if (!AC || AC.state!=='running' || save.mute) return; const t=AC.currentTime;
   if (t-(lastSfx[id]??-9) < SFX[id][0][5]) return; lastSfx[id]=t;
@@ -860,7 +932,7 @@ function cards(){
 }
 // 看廣告重抽：每局一次，優先給剛才沒出現的
 $('reroll').onclick=()=>{ if (S.rerolled || performance.now()<S.guard) return; showAd(()=>{ S.rerolled=true; rollChoices(choices); $('reroll').hidden=true; mode='level'; },'重抽'); };
-function take(i){ const u=choices[i]; if (!u) return; sfx('pick'); if (!S.form) S.form=u.id; else S.ups[u.id]=lv(u.id)+1; if (u.id==='heal') S.hp=Math.min(maxHp(),S.hp+1); if (u.id==='shield') S.shield++; if (S.gift>0) return levelUp(); S.inv=Math.max(S.inv,.8); mode='play'; show(''); }
+function take(i){ const u=choices[i]; if (!u) return; sfx('pick'); if (!S.form) S.form=u.id; else S.ups[u.id]=lv(u.id)+1; if (u.id==='heal') S.hp=Math.min(maxHp(),S.hp+1); if (u.id==='shield') S.shield++; if (S.gift>0) return levelUp(); S.inv=Math.max(S.inv,.8); mode='play'; show(''); if (LEVELS[stage].boss && S.t<1) banner('首領來襲！',2.2); }
 $('cards').addEventListener('click',e=>{ const b=e.target.closest('[data-i]'); if (b && performance.now()>S.guard) take(+b.dataset.i); });
 $('hangar').innerHTML = PLANES.map((a,i)=>`<button class="ship" data-k="${i}"><img src="assets/top_${a.id}.webp" alt="${a.name}"><i></i></button>`).join('');
 function choose(i){ pick=(i+PLANES.length)%PLANES.length; refresh(); }
@@ -892,7 +964,8 @@ function title(){ reset(); mode='start'; show('home'); }   // 標題畫面
 $('homeGo').onclick=()=>{ if (save.played) return home(); choose(0); setStage(0); play(); };   // 第一次玩：直接用均衡型進第 1 關
 $('toTitle').onclick=title; $('reteach').onclick=()=>{ save.taught=0; keep(); choose(0); setStage(0); launch(); }; $('devTune').onclick=()=>openTune();
 function pause(){ if (mode!=='play' && mode!=='teach') return; S.back=mode; mode='pause'; stick.id=null; keys.clear(); show('pause'); }
-const muteText = () => $('mute').textContent = $('mute2').textContent = '音效：'+(save.mute?'關':'開');
+const muteText = () => { $('mute').textContent = $('mute2').textContent = '音效：'+(save.mute?'關':'開'); $('quiet').textContent = $('quiet2').textContent = '音樂：'+(save.quiet?'關':'開'); };
+$('quiet').onclick=$('quiet2').onclick=()=>{ save.quiet=save.quiet?0:1; keep(); muteText(); };
 $('pauseBtn').onclick=pause; $('resume').onclick=()=>{ mode=S.back||'play'; S.inv=Math.max(S.inv,.6); show(''); };
 $('mute').onclick=$('mute2').onclick=()=>{ save.mute=save.mute?0:1; keep(); muteText(); }; $('quit').onclick=()=>finish(false); muteText();
 document.addEventListener('visibilitychange',()=>{ if (document.hidden) pause(); });
@@ -914,10 +987,10 @@ $('swap').onclick=home;
 $('dbl').onclick=()=>showAd(()=>{ mode='end'; save.gold+=S.gold; keep(); $('dbl').hidden=true; countUp('rGold',S.gold,S.gold*2,'+'); sfx('win'); },'金幣加倍');   // 看廣告：這局金幣加倍，每局一次
 $('next').onclick=()=>{ setStage(stage+1); launch(); };
 $('openTune').onclick=$('endTune').onclick=openTune;
-addEventListener('resize',resize);
+addEventListener('resize',()=>{ resize(); if (getComputedStyle($('rotate')).display!=='none') pause(); });
 window.claude?.hot?.snapshot?.(()=>({}));
 resize(); reset(); choose(0); setStage(0); title(); sync();
-Promise.race([loadArt(),new Promise(ok=>setTimeout(ok,6000))]).then(()=>{ $('loading').hidden=true; requestAnimationFrame(frame); });
+Promise.race([loadArt(),new Promise(ok=>setTimeout(ok,6000))]).then(()=>{ ['beast_chase','beast_dash','beast_gun','beast_boss'].forEach(outline); $('loading').hidden=true; requestAnimationFrame(frame); });
 window.__proto = {get S(){return S}, get mode(){return mode}, P, step, stick, play, choose, setStage, LEVELS, take, finish, NEED, PLANES, FORMS, get save(){return save}, home, lives, upCost, playLog};  // 測試用
 }
 </script>
