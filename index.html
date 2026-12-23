@@ -41,7 +41,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 #gear{width:46px;display:grid;place-items:center;padding:0!important}
 .rank{background:rgba(11,20,68,.62);border-radius:14px;padding-right:10px;flex:1;display:flex;align-items:center;gap:8px}.rank b{flex:none;width:44px;height:46px;display:grid;place-items:center;background:var(--sun);color:var(--ink);border-radius:12px 12px 20px 20px;font-size:21px}
 .rank div{flex:1}.rank .bar{height:9px;border-radius:5px;background:rgba(255,255,255,.28);overflow:hidden}.rank i{display:block;height:100%;background:#c8f26b}.rank small{font-size:13px;line-height:1.4;white-space:nowrap}
-#lives{display:grid;align-content:center;gap:2px;justify-items:center;line-height:1.1}#lives span{display:flex;gap:2px}#lives small{font-size:13px;font-weight:400}
+#lives{display:grid;align-content:center;justify-items:center;gap:1px;line-height:1.1;min-width:94px;padding:0 8px!important}#lives span{display:flex;align-items:center;gap:4px;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}#lives i{font-style:normal;width:18px;height:18px;margin-left:2px;border-radius:50%;display:grid;place-items:center;background:#48b05a;font-size:13px;line-height:1}#lives small{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:#ffe08a}
+.pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,86%);padding:22px 20px 20px;border-radius:20px;border:3px solid var(--ink);background:var(--paper);text-align:center;display:grid;gap:10px;box-shadow:0 8px 0 rgba(11,20,68,.4)}.pop[hidden]{display:none}.pop h2,.pop p{margin:0}.pop p{font-weight:700}.pop small{font-size:14px;margin-top:-2px}#lifeNum{display:flex;justify-content:center;align-items:center;gap:8px;font-size:42px;font-weight:900;line-height:1.1}#lifeNum svg{width:46px;height:46px;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
 .stage3{position:relative;flex:1;min-height:110px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 10px 4px;touch-action:pan-y}
 .stage3 button{position:relative;z-index:1;flex:none;width:50px;min-height:48px;padding:0;display:grid;place-items:center;background:var(--deep)}
 #big{position:absolute;inset:6px 0 0;animation:bob 3.2s ease-in-out infinite}#big svg{width:100%;height:100%;display:block}
@@ -147,7 +148,7 @@ dt{font-size:14px}dd{margin:0;font-size:30px;font-weight:800;line-height:1.1}
     <header>
       <div class="rank"><b id="rankNum"></b><div><div class="bar"><i id="rankBar"></i></div><small id="rankText"></small></div></div>
       <div id="wallet"></div>
-      <button id="lives" aria-label="出擊次數"></button>
+      <button id="lives" aria-label="可出擊次數"></button>
     </header>
     <div class="headline"><div><h2 id="stageName"></h2><p id="bestText"></p></div><button id="gear" aria-label="設定"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#fff" stroke-width="3.4"/></svg></button></div>
     <div class="stage3" id="showcase"><div id="big"></div></div>
@@ -168,7 +169,7 @@ dt{font-size:14px}dd{margin:0;font-size:30px;font-weight:800;line-height:1.1}
   <div id="scrim" hidden></div>
   <section class="sheet" id="foes" hidden><h2 id="foesTitle"></h2><div id="foesList"></div><button class="sub wide" data-close>關閉</button></section>
   <section class="sheet" id="settings" hidden><h2>設定</h2><div class="col"><button class="sub" id="mute2"></button><button class="sub" id="reteach">操作教學</button><button class="sub" id="toTitle">回到標題畫面</button><button class="sub" id="devTune">調整數值</button><button data-close>關閉</button></div></section>
-  <section class="sheet" id="nolife" hidden><h2 id="lifeTitle"></h2><p id="lifeText"></p><div class="col"><button id="lifeAd"></button><button class="sub" data-close>關閉</button></div></section>
+  <section class="pop" id="nolife" hidden role="dialog" aria-labelledby="lifeTitle"><h2 id="lifeTitle">可出擊次數</h2><div id="lifeNum"></div><p id="lifeText"></p><button id="lifeAd"></button><small id="lifeLeft"></small><button class="sub" id="lifeClose">關閉</button></section>
   <section id="level" hidden><div id="confetti" aria-hidden="true"></div><h2 class="ribbon" id="upTitle">選擇升級</h2><div id="cards"></div><button id="reroll"></button></section>
   <section id="dead" hidden>
     <h2>任務失敗</h2>
@@ -278,7 +279,10 @@ try { const d = JSON.parse(localStorage.getItem('nose-save')); if (d && Array.is
 const keep = () => { try { localStorage.setItem('nose-save', JSON.stringify(save)); } catch {} };
 const today = () => { const d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };
 const locked = i => PLANES[i].need!==undefined && !save.clear.includes(PLANES[i].need);
-function trialsLeft(i){ if (save.day!==today()) { save.day=today(); save.used={}; } return TRIALS-(save.used[PLANES[i].id]||0); }
+const LIFE_ADS = 5;   // 每天最多看幾次廣告恢復可出擊次數
+function newDay(){ if (save.day!==today()) { save.day=today(); save.used={}; save.lifeAds=0; } }
+const lifeAdsLeft = () => { newDay(); return LIFE_ADS-(save.lifeAds||0); };
+function trialsLeft(i){ newDay(); return TRIALS-(save.used[PLANES[i].id]||0); }
 /* 失敗次數制：贏了不扣，失敗扣 1。少於上限就開始計時，一路恢復到滿 */
 function lives(){
   if (save.regen) { const ms=REGEN_MIN*60000, n=Math.floor((Date.now()-save.regen)/ms);
@@ -627,7 +631,7 @@ function draw(now){
   for (const b of S.foeShots) { oval(b.x,b.y,8.6,8.6,NAVY); oval(b.x,b.y,6.6,6.6,'#ff3b30'); oval(b.x-1.4,b.y-1.6,2.8,2.8,'#ffe1d6'); }
   if (S.boss && mode!=='start' && mode!=='end') { g.fillStyle=NAVY; g.fillRect(13,61,W-26,16); g.fillStyle='#3a2a6e'; g.fillRect(16,64,W-32,10); g.fillStyle='#ffb21f'; g.fillRect(16,64,(W-32)*Math.max(0,S.boss.hp/S.boss.max),10); }
   if (mode==='start' && $('home').hidden) {                                              // 首頁：次數與倒數即時更新
-    const n=lives(); put('lives','<span>'+Array.from({length:MAX_LIVES},(_,i)=>JET(i<n)).join('')+'</span><small>'+(save.regen?regenText()+'後增加':'出擊次數')+'</small>'); if (!$('nolife').hidden) lifeText();
+    const n=lives(); put('lives','<span>'+JET(1)+n+'/'+MAX_LIVES+'<i>＋</i></span>'+(save.regen?'<small>'+regenText()+'</small>':'')); if (!$('nolife').hidden) lifeText();
   }
   else if (mode!=="end" && S.hp>0 && (S.inv<=0 || Math.floor(now/80)%2)) plane(S.p.x,S.p.y,S.p.h);
   for (const b of S.bits){ g.globalAlpha=Math.max(0,b.l/.45); const q=2+b.l*9; g.fillStyle=b.c; g.fillRect(b.x-q/2,b.y-q/2,q,q); } g.globalAlpha=1;
@@ -743,7 +747,7 @@ let adTimer = 0;
 // 廣告標誌：所有要看廣告的按鈕都放在文字前面
 const ADI='<svg class="adi" viewBox="0 0 42 24" aria-hidden="true"><rect x="1.5" y="1.5" width="39" height="21" rx="5" fill="#fff" stroke="#0b1444" stroke-width="3"/><path d="M8 7.2v9.6l7.4-4.8z" fill="#0b1444"/><text x="27.5" y="16.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" font-weight="900" fill="#0b1444">AD</text></svg>';
 const adBtn=(id,text)=>{ $(id).innerHTML=ADI+text; $(id).classList.add('adb'); $(id).setAttribute('aria-label','觀看廣告後'+text); }, plain=(id,text)=>{ $(id).textContent=text; $(id).classList.remove('adb'); $(id).removeAttribute('aria-label'); };
-adBtn('revive','繼續'); adBtn('reroll','重抽'); adBtn('lifeAd','增加 1 次'); adBtn('dbl','金幣 ×2');
+adBtn('revive','繼續'); adBtn('reroll','重抽'); adBtn('lifeAd','恢復 1 次'); adBtn('dbl','金幣 ×2');
 function showAd(done){
   clearInterval(adTimer); mode='ad'; stick.id=null; $('ad').hidden=false; let n=AD_SECONDS;
   const b=$('adClose'), tick=()=>{ b.disabled=n>0; b.textContent=n>0?n+' 秒後可關閉':'關閉廣告'; };
@@ -779,10 +783,12 @@ function refresh(){                                                          // 
 }
 let lifeGo=false;
 function lifeSheet(go){ refresh(); mode='start'; lifeGo=go; lifeText(); show('nolife','lobby'); }
-function lifeText(){ const n=lives(); $('lifeTitle').textContent = n ? '出擊次數 '+n+'／'+MAX_LIVES : '出擊次數不足';
-  $('lifeText').textContent = save.regen ? regenText()+' 後恢復。' : '';
-  $('lifeAd').hidden = n>=MAX_LIVES; }
-$('lifeAd').onclick=()=>showAd(()=>{ addLife(); lifeGo ? play() : home(); });
+function lifeText(){ const n=lives(), left=lifeAdsLeft(), full=n>=MAX_LIVES;
+  put('lifeNum',JET(1)+n+'/'+MAX_LIVES); $('lifeText').textContent = full ? '次數已滿' : regenText()+' 後恢復 1 次';
+  $('lifeAd').disabled = full||left<=0; $('lifeLeft').textContent = left>0 ? '今日還可觀看 '+left+' 次' : '今日觀看次數已用完';
+  $('lifeClose').textContent = lifeGo&&n>0 ? '出擊' : '關閉'; }
+$('lifeAd').onclick=()=>{ if ($('lifeAd').disabled) return; showAd(()=>{ newDay(); save.lifeAds=(save.lifeAds||0)+1; addLife(); lifeSheet(lifeGo); }); };   // 看完留在視窗，可以接著看
+$('lifeClose').onclick=()=>lifeGo&&lives()>0 ? play() : home();
 function countUp(id,a,b,pre=''){                                              // 數字往上跳
   const el=$(id), t0=performance.now(), ms=matchMedia('(prefers-reduced-motion:reduce)').matches?0:700; el.dataset.to=b;
   const f=()=>{ if (+el.dataset.to!==b) return; const t=ms?Math.min(1,(performance.now()-t0)/ms):1; el.textContent=pre+Math.round(a+(b-a)*(1-(1-t)**3)); if (t<1) requestAnimationFrame(f); }; f();
