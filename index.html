@@ -79,8 +79,8 @@ button.sub{--hi:#fff;--lo:#a9bbd6;background:#dbe6f3;color:var(--ink)}
 button.adb{--hi:#fff0b0;--lo:#d98a00;background:#ffc02e;color:var(--ink)}
 #gear,#lives,#pauseBtn,#listBtn,.info button{--hi:#5579d6;--lo:#12265f;background:var(--deep)!important;color:#fff}
 /* 關卡：未通關是淺灰藍，通關變綠色加勾勾，目前選的關卡加黃框並放大 */
-#ask{position:absolute;inset:0;z-index:4;overflow-y:auto;background:var(--paper);padding:20px 16px 28px;-webkit-overflow-scrolling:touch}#ask[hidden]{display:none}#ask>button{display:block;width:100%;margin-top:10px;min-height:52px}#askNote{margin:12px 0 0;text-align:center;font-weight:700;min-height:26px}.q{margin:0 0 16px}.q b{display:block;margin-bottom:7px}.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.opts button{padding:0 4px 4px;font-size:15px;min-height:48px}.opts button[aria-pressed=true]{--hi:#8fe39c;--lo:#1f7a35;background:#3fb356;color:#fff}.q input{width:100%;min-height:46px;padding:0 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-size:16px;font-family:inherit;user-select:text;-webkit-user-select:text}
-button.survey{--hi:#9ff0c4;--lo:#137a55;background:#22b07d;color:#fff}.headline .survey{position:absolute;left:10px;top:2px;min-height:46px;padding:0 11px 3px;font-size:15px}
+
+a.survey{display:flex;align-items:center;justify-content:center;border-radius:12px;border:3px solid var(--ink);box-shadow:inset 0 3px 0 #9ff0c4,inset 0 -5px 0 #137a55,0 3px 0 rgba(11,20,68,.35);background:#22b07d;color:#fff;font-weight:700;text-decoration:none;text-shadow:none;padding-bottom:3px}a.survey[hidden]{display:none}#end a.survey{min-height:52px;font-size:18px}.headline .survey{position:absolute;left:10px;top:2px;min-height:46px;padding:0 11px 3px;font-size:15px}
 #stages{gap:9px}#stages button{--hi:#fff;--lo:#a9bbd6}#stages .boss{--hi:#8d58bf;--lo:#381857}
 #stages .done{--hi:#8fe39c;--lo:#1f7a35;background:#3fb356!important;color:#fff;text-shadow:0 2px 0 #1b6a2e}#stages .boss.done,#stages .boss.done[aria-pressed=true]{--hi:#8fe39c;--lo:#1f7a35;background:#3fb356!important}
 #stages .done::after{content:'';position:absolute;right:-7px;top:-9px;width:24px;height:24px;border-radius:50%;border:3px solid var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%231f8a3a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
@@ -157,7 +157,7 @@ dt{font-size:14px}dd{margin:0;font-size:30px;font-weight:800;line-height:1.1}
       <div id="wallet"></div>
       <button id="lives" aria-label="可出擊次數"></button>
     </header>
-    <div class="headline"><button class="survey" hidden>填問卷</button><div><h2 id="stageName"></h2><p id="bestText"></p></div><button id="gear" aria-label="設定"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#fff" stroke-width="3.4"/></svg></button></div>
+    <div class="headline"><a class="survey" target="_blank" rel="noopener" hidden>填問卷</a><div><h2 id="stageName"></h2><p id="bestText"></p></div><button id="gear" aria-label="設定"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#fff" stroke-width="3.4"/></svg></button></div>
     <div class="stage3" id="showcase"><div id="big"></div><button id="listBtn">戰機一覽</button></div>
     <div class="info"><button id="prev" aria-label="上一架"><svg width="20" height="28" viewBox="0 0 20 28"><path d="M16 3L5 14l11 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><h2 id="shipName"></h2><p id="about"></p></div><button id="succ" aria-label="下一架"><svg width="20" height="28" viewBox="0 0 20 28"><path d="M4 3l11 11L4 25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="deck"><div class="pickrow"><h3>選擇關卡</h3><button class="sub" id="foesBtn">出現敵人</button></div><div id="stages"></div><button id="play">出擊</button></div>
@@ -197,13 +197,7 @@ dt{font-size:14px}dd{margin:0;font-size:30px;font-weight:800;line-height:1.1}
     <dl><div><dt>擊落敵人</dt><dd id="rKill"></dd></div><div><dt>戰鬥等級</dt><dd id="rAcc"></dd></div><div><dt>受傷次數</dt><dd id="rHit"></dd></div></dl>
     <button id="dbl"></button>
     <div class="row"><button id="next">下一關</button><button class="sub" id="swap">回到首頁</button><button class="sub" id="endTune">調整手感</button></div>
-    <button class="survey" hidden>試玩完了，填問卷</button>
-  </section>
-  <section id="ask" hidden>
-    <h2>試玩問卷</h2><p>選一選就好，大約 1 分鐘。</p>
-    <div id="askList"></div>
-    <button id="askShare">傳給作者</button><button class="sub" id="askCopy">複製文字</button><button class="sub" id="askClose">回到遊戲</button>
-    <p id="askNote" role="status"></p>
+    <a class="survey" target="_blank" rel="noopener" hidden>試玩完了，填問卷</a>
   </section>
   <section id="ad" hidden role="dialog" aria-label="模擬廣告">
     <h2>廣告（模擬）</h2>
@@ -683,7 +677,7 @@ function frame(now){
 }
 
 /* ---------- 流程與調整面板 ---------- */
-function show(id,base){ for (const s of ['home','lobby','ask','list','foes','settings','nolife','end','tune','level','dead','pause']) $(s).hidden = s!==id && s!==base; $('scrim').hidden = !base; }
+function show(id,base){ for (const s of ['home','lobby','list','foes','settings','nolife','end','tune','level','dead','pause']) $(s).hidden = s!==id && s!==base; $('scrim').hidden = !base; }
 function play(){
   reset(); stick.id=null; mode='play'; show(''); const L=LEVELS[stage];
   if (L.boss) { S.boss={kind:'boss',x:W/2,y:-50,hp:L.hp,max:L.hp,r:34,flash:0,w:0,h:Math.PI/2,st:'go',tm:2.5,seq:0,n:0,side:false}; S.enemies.push(S.boss); S.spawn=9; S.p.y=H*.72; S.gift=L.gift; levelUp(); }
@@ -817,33 +811,14 @@ function record(win,L){
   return L.boss ? put('left',Math.ceil(S.boss.hp/S.boss.max*100),less) : S.t>=1 && put('time',Math.floor(S.t),more);
 }
 const bestText = () => { const b=save.best[stage]||{}; return b.fast!==undefined?'最快 '+b.fast+' 秒擊敗':b.kills!==undefined?'最多擊落 '+b.kills+' 隻':b.left!==undefined?'首領生命剩下 '+b.left+'%':b.time!==undefined?'最久存活 '+b.time+' 秒':'尚無紀錄'; };
-/* ---------- 試玩問卷：網址加 ?test 才會出現按鈕。填完產生文字，由玩家自己分享給作者，不會自動上傳 ---------- */
-const ASK = [
-  ['一開始知道怎麼玩嗎？',['馬上就懂','玩一下才懂','一直不太懂']],
-  ['整體難度',['太簡單','剛好','太難']],
-  ['選武器時，看得懂三個選項差在哪嗎？',['看得懂','大概懂','看不懂']],
-  ['什麼時候最緊張或最爽？'],
-  ['什麼時候想放棄？'],
-  ['失敗時會想看廣告繼續嗎？',['會','看情況','不會']],
-  ['會想再玩嗎？',['會','看情況','不會']],
-  ['其他想說的'],
-];
+/* ---------- 試玩問卷：網址加 ?test 才會出現按鈕，開啟 Google 表單並自動填入遊玩紀錄 ---------- */
+const SURVEY = 'https://docs.google.com/forms/d/e/1FAIpQLSd0Jwu_AIQneWi4VnkIngnhk3oUxDyWOH5gDsqCN9N_CgaM7g/viewform?usp=pp_url&entry.590540173=';
 const testing = new URLSearchParams(location.search).has('test');
 function playLog(){
   const l=save.log||{}, os=/iPhone|iPad/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android':'電腦', ads=['復活','試飛','次數','重抽','金幣加倍'].filter(k=>l[k]).map(k=>k+l[k]).join('、');
   return [os,'玩 '+(l.局||0)+' 局','贏 '+(l.贏||0)+' 局','已通關：'+(save.clear.length?[...save.clear].sort().map(i=>i===4?'首領':i+1).join('、'):'無'),'強化：'+(PLANES.filter((_,i)=>upLv(i)).map(a=>a.name+'+'+save.up[a.id]).join('、')||'無'),'看廣告：'+(ads||'無')].join('｜');
 }
-const answers = () => save.ask??={};
-function surveyText(){ return ['【天空王牌：蒼穹獵手】試玩回饋',...ASK.map(([q],i)=>(i+1)+'. '+q+' '+(answers()[i]||'（沒填）')),'紀錄：'+playLog()].join('\n'); }
-$('askList').innerHTML = ASK.map(([q,o],i)=>`<div class="q"><b>${i+1}. ${q}</b>${o?`<div class="opts">${o.map(t=>`<button class="sub" data-q="${i}" data-v="${t}">${t}</button>`).join('')}</div>`:`<input type="text" data-q="${i}" maxlength="120" placeholder="可以不填" aria-label="${q}">`}</div>`).join('');
-function survey(){ mode='start'; $('askNote').textContent=''; syncAsk(); show('ask'); $('ask').scrollTop=0; }
-function syncAsk(){ const a=answers(); $('askList').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',a[b.dataset.q]===b.dataset.v)); $('askList').querySelectorAll('input').forEach(e=>{ e.value=a[e.dataset.q]||''; }); }
-$('askList').addEventListener('click',e=>{ const b=e.target.closest('button'); if (b) { answers()[b.dataset.q]=b.dataset.v; keep(); syncAsk(); } });
-$('askList').addEventListener('input',e=>{ answers()[e.target.dataset.q]=e.target.value; keep(); });
-$('askShare').onclick=async()=>{ const text=surveyText(); if (navigator.share) { try { await navigator.share({text}); $('askNote').textContent='謝謝你的試玩！'; } catch {} } else copyAsk(); };
-async function copyAsk(){ const text=surveyText(); let ok=false; try { await navigator.clipboard.writeText(text); ok=true; } catch { const t=document.createElement('textarea'); t.value=text; document.body.append(t); t.select(); try { ok=document.execCommand('copy'); } catch {} t.remove(); } $('askNote').textContent = ok ? '已複製，貼給作者就完成了，謝謝你！' : '複製失敗，請改用分享'; }
-$('askCopy').onclick=copyAsk; $('askClose').onclick=()=>home();
-document.querySelectorAll('.survey').forEach(b=>{ b.hidden=!testing; b.onclick=survey; });
+document.querySelectorAll('.survey').forEach(a=>{ a.hidden=!testing; const fill=()=>a.href=SURVEY+encodeURIComponent(playLog()); fill(); a.addEventListener('pointerdown',fill); a.addEventListener('click',fill); });   // 用連結開新分頁，手機不會被當成彈出視窗擋掉
 function finish(win){
   { const l=save.log??={}; l.局=(l.局||0)+1; if (win) l.贏=(l.贏||0)+1; }
   sfx(win?'win':'lose');
@@ -943,7 +918,7 @@ addEventListener('resize',resize);
 window.claude?.hot?.snapshot?.(()=>({}));
 resize(); reset(); choose(0); setStage(0); title(); sync();
 Promise.race([loadArt(),new Promise(ok=>setTimeout(ok,6000))]).then(()=>{ $('loading').hidden=true; requestAnimationFrame(frame); });
-window.__proto = {get S(){return S}, get mode(){return mode}, P, step, stick, play, choose, setStage, LEVELS, take, finish, NEED, PLANES, FORMS, get save(){return save}, home, lives, upCost, playLog, surveyText};  // 測試用
+window.__proto = {get S(){return S}, get mode(){return mode}, P, step, stick, play, choose, setStage, LEVELS, take, finish, NEED, PLANES, FORMS, get save(){return save}, home, lives, upCost, playLog};  // 測試用
 }
 </script>
 </body>
