@@ -56,9 +56,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .deck{background:var(--paper);color:var(--ink);border-radius:20px 20px 0 0;padding:12px 14px 12px}
 #stages{display:grid;grid-template-columns:repeat(4,1fr) 1.75fr;gap:7px}
 #stages button{padding:0;min-height:50px;background:#dbe6f3;color:var(--ink);font-size:19px;position:relative;border:3px solid var(--ink)}
-#stages button[aria-pressed=true]{background:var(--deep);color:#fff}
 #stages .boss{background:#5a2d86;color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;font-size:17px}#stages .boss[aria-pressed=true]{background:#5a2d86;border-color:var(--red)}#stages .boss img{width:38px;height:38px}
-#stages .done::after{content:'';position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:#48b05a}
 .pickrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.pickrow h3{margin:0;font-size:18px}#foesBtn{min-height:44px;font-size:15px;padding:0 14px}
 #foesList{display:grid;gap:8px;margin:12px 0}.foe{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;background:#dbe6f3;border-radius:12px;padding:8px 12px 8px 8px}.foe canvas{width:76px;height:76px;background:var(--sea);border-radius:10px}.foe b{font-size:18px}.foe p{margin:2px 0 0;font-size:15px;line-height:1.4}
 #play{margin-top:10px;width:100%;min-height:56px;font-size:21px}
@@ -79,8 +77,13 @@ button{--hi:#ff8a62;--lo:#b52c2c;background:#ee472b;border:3px solid var(--ink);
 button:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 3px 0 var(--hi),inset 0 -3px 0 var(--lo)}
 button.sub{--hi:#fff;--lo:#a9bbd6;background:#dbe6f3;color:var(--ink)}
 button.adb{--hi:#fff0b0;--lo:#d98a00;background:#ffc02e;color:var(--ink)}
-#gear,#lives,#pauseBtn,.info button,#stages button[aria-pressed=true]{--hi:#5579d6;--lo:#12265f;background:var(--deep)!important;color:#fff}
-#stages button{--hi:#fff;--lo:#a9bbd6}#stages .boss,#stages .boss[aria-pressed=true]{--hi:#8d58bf;--lo:#381857;background:#5a2d86!important}
+#gear,#lives,#pauseBtn,#listBtn,.info button{--hi:#5579d6;--lo:#12265f;background:var(--deep)!important;color:#fff}
+/* 關卡：未通關是淺灰藍，通關變綠色加勾勾，目前選的關卡加黃框並放大 */
+#stages{gap:9px}#stages button{--hi:#fff;--lo:#a9bbd6}#stages .boss{--hi:#8d58bf;--lo:#381857}
+#stages .done{--hi:#8fe39c;--lo:#1f7a35;background:#3fb356!important;color:#fff;text-shadow:0 2px 0 #1b6a2e}#stages .boss.done,#stages .boss.done[aria-pressed=true]{--hi:#8fe39c;--lo:#1f7a35;background:#3fb356!important}
+#stages .done::after{content:'';position:absolute;right:-7px;top:-9px;width:24px;height:24px;border-radius:50%;border:3px solid var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%231f8a3a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+#stages button[aria-pressed=true],#stages .boss[aria-pressed=true]{outline:4px solid #ffb21f;outline-offset:0;transform:scale(1.05);border-color:var(--ink)}
+#cleared{display:inline-block;margin-left:8px;padding:3px 10px 4px;border-radius:99px;border:2px solid var(--ink);background:#3fb356;color:#fff;font-size:14px;line-height:1.2;vertical-align:7px;text-shadow:none}
 button:disabled{--hi:#e3e8ef;--lo:#97a2b2;background:#bcc5d2;color:var(--ink);cursor:default}
 #tabs button{border:0;box-shadow:none;transform:none!important}#tabs button:disabled{background:none;color:#6d7ca6}#tabs svg{margin:auto}#tabs button{position:relative}#tabs button:disabled svg{width:20px;height:23px;margin:2px 0 1px}
 #tabs .dot::after{content:'';position:absolute;top:6px;left:calc(50% + 12px);width:11px;height:11px;border-radius:50%;background:#ff4b33;border:2px solid #fff}
@@ -89,6 +92,8 @@ button:disabled{--hi:#e3e8ef;--lo:#97a2b2;background:#bcc5d2;color:var(--ink);cu
 #wallet{display:flex;align-items:center;gap:5px;height:46px;padding:0 11px 0 8px;border-radius:14px;background:rgba(11,20,68,.62);font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
 .headline{position:relative;text-align:center;padding:4px 64px 0;text-shadow:0 2px 0 #0b1444}.headline h2{margin:0;font-size:32px;font-weight:900;color:var(--sun)}.headline p{margin:2px 0 0;font-size:15px;font-weight:700}.headline #gear{position:absolute;right:10px;top:2px;min-height:46px}
 .info{grid-template-columns:52px 1fr 52px!important;text-align:center;padding:0 10px 10px!important}.info button{width:52px;padding:0;display:grid;place-items:center;min-height:50px}
+#fleet{display:grid;gap:9px;margin:12px 0 14px}#fleet .ship{border-color:var(--ink)}#fleet .ship[aria-pressed=true]{background:#ffe9b0;--lo:#e2ab2c;border-color:var(--red)}
+.stage3 #listBtn{position:absolute;right:10px;bottom:4px;width:auto;min-height:44px;padding:0 13px 3px;font-size:15px}
 #shipName{font-size:25px}#about{min-height:0!important;margin:3px 0 0!important;font-size:14px!important}#about .lk{margin-right:8px;color:#ffc94d}
 #shipPage{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}#lobby:not([data-tab=ship]) #shipPage,#lobby[data-tab=ship]>:is(.headline,.stage3,.info,.deck){display:none}
 #bay{flex:1 1 150px;min-height:96px;display:grid;place-items:center;padding:6px 20px}#bay img{max-width:min(320px,86%);max-height:100%;object-fit:contain}
@@ -151,7 +156,7 @@ dt{font-size:14px}dd{margin:0;font-size:30px;font-weight:800;line-height:1.1}
       <button id="lives" aria-label="可出擊次數"></button>
     </header>
     <div class="headline"><div><h2 id="stageName"></h2><p id="bestText"></p></div><button id="gear" aria-label="設定"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#fff" stroke-width="3.4"/></svg></button></div>
-    <div class="stage3" id="showcase"><div id="big"></div></div>
+    <div class="stage3" id="showcase"><div id="big"></div><button id="listBtn">戰機一覽</button></div>
     <div class="info"><button id="prev" aria-label="上一架"><svg width="20" height="28" viewBox="0 0 20 28"><path d="M16 3L5 14l11 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><h2 id="shipName"></h2><p id="about"></p></div><button id="succ" aria-label="下一架"><svg width="20" height="28" viewBox="0 0 20 28"><path d="M4 3l11 11L4 25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="deck"><div class="pickrow"><h3>選擇關卡</h3><button class="sub" id="foesBtn">出現敵人</button></div><div id="stages"></div><button id="play">出擊</button></div>
     <div id="shipPage">
@@ -167,6 +172,7 @@ dt{font-size:14px}dd{margin:0;font-size:30px;font-weight:800;line-height:1.1}
     <nav id="tabs"></nav>
   </section>
   <div id="scrim" hidden></div>
+  <section class="sheet" id="list" hidden><h2>戰機一覽</h2><div id="fleet"></div><button class="sub wide" data-close>關閉</button></section>
   <section class="sheet" id="foes" hidden><h2 id="foesTitle"></h2><div id="foesList"></div><button class="sub wide" data-close>關閉</button></section>
   <section class="sheet" id="settings" hidden><h2>設定</h2><div class="col"><button class="sub" id="mute2"></button><button class="sub" id="reteach">操作教學</button><button class="sub" id="toTitle">回到標題畫面</button><button class="sub" id="devTune">調整數值</button><button data-close>關閉</button></div></section>
   <section class="pop" id="nolife" hidden role="dialog" aria-labelledby="lifeTitle"><h2 id="lifeTitle">可出擊次數</h2><div id="lifeNum"></div><p id="lifeText"></p><button id="lifeAd"></button><small id="lifeLeft"></small><button class="sub" id="lifeClose">關閉</button></section>
@@ -668,7 +674,7 @@ function frame(now){
 }
 
 /* ---------- 流程與調整面板 ---------- */
-function show(id,base){ for (const s of ['home','lobby','foes','settings','nolife','end','tune','level','dead','pause']) $(s).hidden = s!==id && s!==base; $('scrim').hidden = !base; }
+function show(id,base){ for (const s of ['home','lobby','list','foes','settings','nolife','end','tune','level','dead','pause']) $(s).hidden = s!==id && s!==base; $('scrim').hidden = !base; }
 function play(){
   reset(); stick.id=null; mode='play'; show(''); const L=LEVELS[stage];
   if (L.boss) { S.boss={kind:'boss',x:W/2,y:-50,hp:L.hp,max:L.hp,r:34,flash:0,w:0,h:Math.PI/2,st:'go',tm:2.5,seq:0,n:0,side:false}; S.enemies.push(S.boss); S.spawn=9; S.p.y=H*.72; S.gift=L.gift; levelUp(); }
@@ -765,9 +771,10 @@ const LOCK='<svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><
 function refresh(){                                                          // 更新首頁所有內容
   const a=PLANES[pick], lock=locked(pick);
   $('hangar').querySelectorAll('button').forEach((b,i)=>{ b.classList.toggle('locked',locked(i)); b.setAttribute('aria-pressed',i===pick); b.querySelector('i').innerHTML=locked(i)?LOCK:upLv(i)?'+'+upLv(i):''; });
+  $('fleet').innerHTML=PLANES.map((p,i)=>`<button class="ship sub${locked(i)?' locked':''}" data-k="${i}" aria-pressed="${i===pick}"><img src="assets/top_${p.id}.webp" alt=""><b>${p.name}${upLv(i)?' +'+upLv(i):''}</b><i>${locked(i)?`<span class="lk">${LOCK}尚未解鎖</span><br>解鎖條件：${p.needText}`:p.text}</i></button>`).join('');
   const n=upLv(pick), plus=n?' +'+n:'', cost=upCost(pick), pow=k=>'+'+k*5+'%';
   $('shipName').textContent=a.name+plus; $('about').innerHTML = lock ? `<span class="lk">${LOCK}尚未解鎖</span>解鎖條件：${a.needText}` : ''; $('about').hidden=!lock;
-  $('stageName').textContent=LEVELS[stage].boss?'首領戰':LEVELS[stage].name; $('bestText').textContent=bestText();
+  $('stageName').innerHTML=(LEVELS[stage].boss?'首領戰':LEVELS[stage].name)+(save.clear.includes(stage)?'<span id="cleared">已通關</span>':''); $('bestText').textContent=bestText();
   $('wallet').innerHTML=COIN+save.gold;
   $('bay').innerHTML=`<img src="assets/side_${a.id}${lock?'_off':''}.webp" alt="">`; $('pName').textContent=a.name+plus; $('pText').textContent=a.text;
   $('pLv').innerHTML = lock ? `<span class="lk">${LOCK}尚未解鎖</span>` : '';
@@ -778,7 +785,7 @@ function refresh(){                                                          // 
   $('tabs').querySelector('[data-t="0"]').classList.toggle('dot',PLANES.some((_,i)=>!locked(i)&&upLv(i)<UP_MAX&&save.gold>=upCost(i)));
   $('big').innerHTML = heroArt(a,lock);
   !lock ? plain('play','出擊') : trialsLeft(pick)<=0 ? plain('play','今日次數已用完') : adBtn('play','試飛'); $('play').disabled = lock && trialsLeft(pick)<=0;
-  $('stages').querySelectorAll('button').forEach((b,k)=>{ b.setAttribute('aria-pressed',k===stage); b.classList.toggle('done',save.clear.includes(k)); });
+  $('stages').querySelectorAll('button').forEach((b,k)=>{ b.setAttribute('aria-pressed',k===stage); const ok=save.clear.includes(k); b.classList.toggle('done',ok); b.setAttribute('aria-label',(LEVELS[k].boss?'首領':'第 '+(k+1)+' 關')+(ok?'，已通關':'，未通關')); });
   $('rankNum').textContent=save.rank; $('rankBar').style.width=save.exp/rankNeed(save.rank)*100+'%'; $('rankText').textContent=save.exp+'/'+rankNeed(save.rank);
 }
 let lifeGo=false;
@@ -846,6 +853,7 @@ $('cards').addEventListener('click',e=>{ const b=e.target.closest('[data-i]'); i
 $('hangar').innerHTML = PLANES.map((a,i)=>`<button class="ship" data-k="${i}"><img src="assets/top_${a.id}.webp" alt="${a.name}"><i></i></button>`).join('');
 function choose(i){ pick=(i+PLANES.length)%PLANES.length; refresh(); }
 $('hangar').addEventListener('click',e=>{ const b=e.target.closest('[data-k]'); if (b) choose(+b.dataset.k); });
+$('listBtn').onclick=()=>show('list','lobby'); $('fleet').addEventListener('click',e=>{ const b=e.target.closest('[data-k]'); if (b) { choose(+b.dataset.k); home(); } });
 $('upBtn').onclick=()=>{ const c=upCost(pick); if (locked(pick)||upLv(pick)>=UP_MAX||save.gold<c) return; save.gold-=c; save.up[PLANES[pick].id]=upLv(pick)+1; keep(); sfx('level'); refresh(); $('bay').firstChild.classList.add('zap'); };
 $('prev').onclick=()=>choose(pick-1); $('succ').onclick=()=>choose(pick+1);
 { let x0=null; $('showcase').addEventListener('pointerdown',e=>x0=e.clientX); $('showcase').addEventListener('pointerup',e=>{ if (x0!==null && Math.abs(e.clientX-x0)>40) choose(pick+(e.clientX<x0?1:-1)); x0=null; }); }  // 左右滑動換飛機
