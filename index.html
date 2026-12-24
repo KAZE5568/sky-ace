@@ -23,7 +23,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 #hud button{pointer-events:auto;min-height:44px;font-size:15px;padding:0 14px;background:var(--deep)}
 .sheet{position:absolute;inset:auto 0 0;max-height:88%;overflow-y:auto;background:var(--paper);border-radius:22px 22px 0 0;padding:22px 20px 24px}
 .sheet h1{font-size:30px}
-#xp{position:absolute;top:0;left:0;height:8px;width:0;background:#c8f26b}
+/* 局內經驗條：有底框才看得出還差多少升級；快滿時會閃，撿到寶石時會亮一下 */
+#xp{position:absolute;top:9px;left:30px;right:14px;height:20px;padding:3px;border:2px solid #fff;border-radius:99px;background:#0b1444;box-shadow:0 2px 0 rgba(11,20,68,.55);pointer-events:none}#xp[hidden]{display:none}
+#xp i{display:block;height:100%;width:0;min-width:0;border-radius:99px;background:linear-gradient(#e6ff9a 0 38%,#a8e635 38%);transition:width .16s ease-out}
+#xp svg{position:absolute;left:-20px;top:-9px;width:25px;height:33px}
+#xp.near i{animation:xpnear .5s ease-in-out infinite alternate}#xp.got{animation:xpgot .18s ease-out}
+@keyframes xpnear{to{filter:brightness(1.25) saturate(1.3)}}@keyframes xpgot{40%{transform:scaleY(1.22);border-color:#e6ff9a}}
 #home{position:absolute;inset:0;overflow:hidden;background:#0147d7;color:#fff;text-align:center;container-type:size}#home[hidden]{display:none}
 #cover{position:absolute;left:0;width:100%;aspect-ratio:9/16;top:0;top:min(0px,calc((100cqh - 177.78cqw)*.4));background:url(assets/title.webp) 0 0/100% 100%}   /* 標題底圖：寬度滿版，螢幕較短時往上收 */
 #cover h1{position:absolute;left:3.2%;top:6.2%;width:93.6%;margin:0;line-height:0}#cover h1 img{width:100%;height:auto}
@@ -127,7 +132,7 @@ button:disabled{--hi:#e3e8ef;--lo:#97a2b2;background:#bcc5d2;color:var(--ink);cu
 #loot{display:flex;align-items:center;justify-content:center;gap:10px;font-size:42px;font-weight:900;line-height:1;color:#ffe08a;text-shadow:0 3px 0 #0b1444;font-variant-numeric:tabular-nums}#loot .coin{width:44px;height:44px}
 #end{gap:13px!important}#dbl{animation:beat 1.1s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.03)}}
 @media(max-height:600px){#end{gap:9px!important;padding:14px 20px!important}#end #unlock img{width:84px}#end #unlock{padding:6px 12px;font-size:16px}#end dl{padding:7px 6px}#end .survey{min-height:42px!important;font-size:16px}#end h2{font-size:34px}#loot{font-size:32px}#loot .coin{width:32px;height:32px}#end dd{font-size:24px}#end button{min-height:48px!important}#level{padding-top:56px;gap:10px}}
-@media(prefers-reduced-motion:reduce){#confetti{display:none}#dbl,.beat,#upSpot,.ribbon,#level .card,.zap,#end #record{animation:none}}
+@media(prefers-reduced-motion:reduce){#confetti{display:none}#xp,#xp.near i,#dbl,.beat,#upSpot,.ribbon,#level .card,.zap,#end #record{animation:none}}
 #unlock{background:var(--sun);border-radius:12px;padding:10px 14px;font-weight:700;font-size:18px}
 .ship i{display:block;font-style:normal;font-weight:400;font-size:13px;min-height:16px;margin-top:4px}.ship.locked img{opacity:.45}
 button[hidden]{display:none}
@@ -155,7 +160,7 @@ dt{font-size:14px}dd{margin:0;font-size:30px;font-weight:800;line-height:1.1}
 <div id="stage">
   <canvas id="c"></canvas>
   <div id="loading">載入中</div>
-  <div id="xp"></div>
+  <div id="xp" role="progressbar" aria-label="經驗值" aria-valuemin="0" aria-valuemax="100" hidden><i></i><svg viewBox="0 0 25 33" aria-hidden="true"><path d="M12.5 2l10 14.500-10 14.500-10-14.500z" fill="#a8e635" stroke="#0b1444" stroke-width="3" stroke-linejoin="round"/><path d="M12.500 6v10.500H6z" fill="#efffbf"/></svg></div>
   <div id="hud"><span id="hp" role="img"></span><span id="time"></span><button id="pauseBtn" aria-label="暫停"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z" fill="#fff"/></svg></button></div>
   <div id="tally"></div>
   <div id="chip"></div>
@@ -730,9 +735,12 @@ function draw(now){
   }
   const live=['play','level','teach','loot','pause'].includes(mode), L=LEVELS[stage];
   $('hud').style.visibility = $('chip').style.visibility = $('tally').style.visibility = live?'visible':'hidden';
-  $('xp').style.width = (live && !L.boss ? Math.min(100,S.xp/NEED(S.level)*100) : 0)+'%';
+  const xb=$('xp'), xo=live && !L.boss, xv=Math.min(100,Math.round(S.xp/NEED(S.level)*100)), down=xo?24:0;
+  if (xb.hidden===xo) xb.hidden=!xo;
+  if (xo && xb._v!==xv) { if (xv>(xb._v||0)) { xb.classList.remove('got'); void xb.offsetWidth; xb.classList.add('got'); } xb._v=xv; xb.firstChild.style.width=xv+'%'; xb.setAttribute('aria-valuenow',xv); xb.classList.toggle('near',xv>=80); }
+  if ($('hud')._d!==down) { $('hud')._d=down; $('hud').style.top=down+'px'; }
   put('hp', Array.from({length:maxHp()},(_,i)=>HEART(i<S.hp)).join('')+(S.shield>0?`<svg width="19" height="20" viewBox="4 2 32 36" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 14-13 17c-7-3-13-8-13-17V9z" fill="#9fd0ff"/></svg>${S.shield}`:''));
-  put('tally', COIN+S.gold+'<i></i>'+SKULL+S.kills); $('chip').style.top = $('tally').style.top = L.boss ? cv.clientWidth*84/W+'px' : '66px';
+  put('tally', COIN+S.gold+'<i></i>'+SKULL+S.kills); $('chip').style.top = $('tally').style.top = L.boss ? cv.clientWidth*84/W+'px' : '90px';
   put('time', L.boss?'首領戰':L.name+'　'+Math.max(0,Math.ceil(ROUND-S.t))+' 秒');
   const F=S.form && FORMS[PLANES[pick].id].find(a=>a.id===S.form);
   put('chip', (F?icon(F.id)+F.name+'・':'<b style="width:4px"></b>')+'戰鬥等級 '+S.level);
