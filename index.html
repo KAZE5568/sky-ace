@@ -80,7 +80,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 #end.lost{background:rgba(38,42,50,.6);-webkit-backdrop-filter:grayscale(1);backdrop-filter:grayscale(1)}
 #end>*{width:100%;max-width:330px;margin:0}#end h2{max-width:none;font-size:min(48px,13vw);font-weight:900;color:var(--sun);text-shadow:0 4px 0 #0b1444}#end.lost h2{font-size:min(38px,10vw);color:#fff;text-shadow:0 4px 0 #14181f}
 #end #unlock{color:var(--ink)}#unlock img{display:block;width:200px;max-width:70%;margin:0 auto 4px}#end #gain{font-size:18px}#end dl{background:rgba(255,255,255,.14);border-radius:14px;padding:12px 6px}#end button{border:3px solid var(--ink);min-height:56px;font-size:19px}
-#ad[hidden]{display:none}#ad h2{font-size:40px;margin-bottom:16px}
+#ad[hidden]{display:none}#ad h2{font-size:40px;margin-bottom:10px}#adGain{margin:0 0 22px;font-size:18px;font-weight:700}
 /* 全部按鈕同一套厚度：上緣亮、下緣暗，按下去會凹 */
 button{--hi:#ff8a62;--lo:#b52c2c;background:#ee472b;border:3px solid var(--ink);box-shadow:inset 0 3px 0 var(--hi),inset 0 -5px 0 var(--lo),0 3px 0 rgba(11,20,68,.35);transition:transform .06s}
 button:active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 3px 0 var(--hi),inset 0 -3px 0 var(--lo)}
@@ -228,6 +228,7 @@ dt{font-size:14px}dd{margin:0;font-size:30px;font-weight:800;line-height:1.1}
   <div id="rotate" role="alert"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="42" rx="5" fill="none" stroke="#fff" stroke-width="4"/><path d="M8 40a26 26 0 0 0 20 19M8 40l-3 9M8 40l9 3" fill="none" stroke="#ffc94d" stroke-width="4" stroke-linecap="round"/></svg>請將手機轉為直式</div>
   <section id="ad" hidden role="dialog" aria-label="模擬廣告">
     <h2>廣告（模擬）</h2>
+    <p id="adGain"></p>
     <button id="adClose" disabled></button>
   </section>
   <section class="sheet" id="tune" hidden>
@@ -873,7 +874,9 @@ let adTimer = 0;
 const ADI='<svg class="adi" viewBox="0 0 42 24" aria-hidden="true"><rect x="1.5" y="1.5" width="39" height="21" rx="5" fill="#fff" stroke="#0b1444" stroke-width="3"/><path d="M8 7.2v9.6l7.4-4.8z" fill="#0b1444"/><text x="27.5" y="16.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" font-weight="900" fill="#0b1444">AD</text></svg>';
 const adBtn=(id,text)=>{ $(id).innerHTML=ADI+text; $(id).classList.add('adb'); $(id).setAttribute('aria-label','觀看廣告後'+text); }, plain=(id,text)=>{ $(id).textContent=text; $(id).classList.remove('adb'); $(id).removeAttribute('aria-label'); };
 adBtn('revive','繼續'); adBtn('reroll','重抽'); adBtn('lifeAd','恢復 1 次'); adBtn('dbl','金幣 ×2');
+const AD_GAIN={復活:'回復 2 點血量，繼續戰鬥',試飛:'試飛這架戰機 1 次',次數:'出擊次數 +1',重抽:'重新抽選 3 個升級',金幣加倍:'本局金幣 ×2'};   // 廣告畫面上寫明看完拿到什麼
 function showAd(done,kind){
+  $('adGain').textContent='看完可獲得：'+(AD_GAIN[kind]||'');
   clearInterval(adTimer); mode='ad'; stick.id=null; $('ad').hidden=false; let n=AD_SECONDS;
   const b=$('adClose'), tick=()=>{ b.disabled=n>0; b.textContent=n>0?n+' 秒後可關閉':'關閉廣告'; };
   tick(); adTimer=setInterval(()=>{ n--; tick(); if (n<=0) clearInterval(adTimer); },1000);
