@@ -298,7 +298,7 @@ const LEVELS = [
   {name:'第 2 關', note:'巨顎獸登場，看到紅線快閃開',           density:1.04, tough:1,   pace:1,    wave:5,  from:12, mix:{chase:3,dash:1}},
   {name:'第 3 關', note:'花砲獸登場，會從遠處吐光彈',           density:1.05, tough:1,   pace:1.03, wave:5,  from:12, mix:{chase:3,gun:1}},
   {name:'第 4 關', note:'三種怪獸一起來',       density:1.08, tough:1.1, pace:1.05, wave:6,  from:8,  mix:{chase:3,dash:1,gun:1}},
-  {name:'首領',    note:'巨獸來襲，開場連選 5 次升級',    boss:true, hp:3600, gift:5},
+  {name:'首領',    note:'巨獸來襲，開場連選 5 次升級',    boss:true, hp:5400, gift:5},
 ];
 let stage = 0;
 /* ---------- 進度：解鎖與每日試飛次數。存在玩家自己的瀏覽器，存不了就只在這次有效 ---------- */
@@ -478,7 +478,8 @@ function fireLock(dt,w){
   if ((S.ready=(S.ready||0)+dt)<.25) return;                                  // 滿 3 秒但剛鎖到時，留一點時間多鎖幾個
   S.ready=0; S.cycle=0; let i=0; const pair=S.form==='pair';
   const hit=new Set(S.enemies.filter(e=>e.lock));
-  for (const e of S.enemies) { for (let k=e.lock||0;k>0;k--) { missile(e,w.dmg,i++);
+  for (const e of S.enemies) { for (let k=e.lock||0;k>0;k--) { missile(e,w.dmg*(S.form==='focus'&&e.kind==='boss'?.7:1),i++);   // 火力集中打首領太快，傷害降為 0.7 倍
+
       if (pair) { let to=e, bd=200; for (const o of S.enemies) if (!hit.has(o)) { const q=Math.hypot(o.x-e.x,o.y-e.y); if (q<bd){to=o;bd=q;} } hit.add(to); missile(to,w.dmg*.8,i++); } }
     e.lock=0; }
 }
@@ -1060,7 +1061,9 @@ $('openTune').onclick=$('endTune').onclick=openTune;
 addEventListener('resize',()=>{ resize(); if (getComputedStyle($('rotate')).display!=='none') pause(); });
 window.claude?.hot?.snapshot?.(()=>({}));
 resize(); reset(); choose(0); setStage(0); title(); sync();
-Promise.race([loadArt(),new Promise(ok=>setTimeout(ok,6000))]).then(()=>{ ['beast_chase','beast_dash','beast_gun','beast_boss'].forEach(outline); $('loading').hidden=true; requestAnimationFrame(frame); });
+Promise.race([loadArt(),new Promise(ok=>setTimeout(ok,6000))]).then(()=>{ ['beast_chase','beast_dash','beast_gun','beast_boss'].forEach(outline); $('loading').hidden=true; requestAnimationFrame(frame);
+  /* 開場後先在背景載入升級圖示和戰機側面圖，第一次出現時才不會空白 */
+  window.__pre=[...SHEET.map(n=>'icon_'+n),...PLANES.flatMap(p=>p.need===undefined?['side_'+p.id]:['side_'+p.id,'side_'+p.id+'_off'])].map(n=>{ const i=new Image(); i.src='assets/'+n+'.webp'; return i; }); });
 window.__proto = {get S(){return S}, get mode(){return mode}, P, step, stick, play, choose, setStage, LEVELS, take, finish, NEED, PLANES, FORMS, get save(){return save}, home, lives, upCost, playLog};  // 測試用
 }
 </script>
